@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — ระบบเพาะเห็ดอัตโนมัติ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+
+  <header class="mobile-bar">
+    <span class="brand-title">🍄 Dashboard</span>
+    <button class="hamburger" id="hamburgerBtn" aria-label="เปิดเมนู">☰</button>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <nav class="mobile-nav-panel">
+      <button class="mobile-nav-close" id="mobileDrawerClose" aria-label="ปิดเมนู">✕</button>
+      <a class="nav-link" data-nav-page="index" href="index.html"><span class="nav-icon">🏠</span>หน้าหลัก</a>
+      <a class="nav-link" data-nav-page="dashboard" href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+      <a class="nav-link" data-nav-page="settings" href="settings.html"><span class="nav-icon">⚙</span>ตั้งค่าระบบ</a>
+    </nav>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🍄</div>
+        <div class="brand-text">
+          <div class="brand-title">ระบบเพาะเห็ด</div>
+          <div class="brand-sub">อัตโนมัติ · Smart Farm</div>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <a class="nav-link" data-nav-page="index" href="index.html"><span class="nav-icon">🏠</span>หน้าหลัก</a>
+        <a class="nav-link" data-nav-page="dashboard" href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+        <a class="nav-link" data-nav-page="settings" href="settings.html"><span class="nav-icon">⚙</span>ตั้งค่าระบบ</a>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="dark-toggle" data-action="toggle-dark"><span class="dark-toggle-label">🌙 โหมดมืด</span> <span>◐</span></button>
+        <div id="sidebarClock">--/--/---- · --:--:--</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboardRoot">
+
+      <div class="dashboard-top">
+        <div>
+          <div class="page-header" style="margin-bottom:8px;">
+            <div>
+              <div class="eyebrow">Live Monitoring</div>
+              <h1>Dashboard ระบบเพาะเห็ด</h1>
+            </div>
+          </div>
+          <div class="current-mushroom-chip">
+            <span class="chip-icon" id="currentMushroomIcon">🍄</span>
+            <span class="chip-name" id="currentMushroomName">—</span>
+          </div>
+        </div>
+        <span class="status-pill" id="systemStatusPill"><span class="dot"></span>🟢 ระบบทำงานปกติ</span>
+      </div>
+
+      <!-- Sensor cards -->
+      <div class="sensor-grid">
+        <div class="card sensor-card">
+          <div class="sensor-card-head">
+            <span class="sensor-label"><span class="sensor-icon">🌡</span>อุณหภูมิ</span>
+            <span class="sensor-range-label" id="tempStatus" style="font-size:12px;">—</span>
+          </div>
+          <div class="sensor-value" id="tempValue">--.-<span class="unit">°C</span></div>
+          <div class="gauge-track"><div class="gauge-fill" id="tempFill" style="width:0%"></div></div>
+          <div class="sensor-range-label"><span id="tempRange">ช่วงมาตรฐาน —</span></div>
+        </div>
+
+        <div class="card sensor-card">
+          <div class="sensor-card-head">
+            <span class="sensor-label"><span class="sensor-icon">💧</span>ความชื้น</span>
+            <span class="sensor-range-label" id="humStatus" style="font-size:12px;">—</span>
+          </div>
+          <div class="sensor-value" id="humValue">--<span class="unit">%RH</span></div>
+          <div class="gauge-track"><div class="gauge-fill" id="humFill" style="width:0%"></div></div>
+          <div class="sensor-range-label"><span id="humRange">ช่วงมาตรฐาน —</span></div>
+        </div>
+
+        <div class="card sensor-card">
+          <div class="sensor-card-head">
+            <span class="sensor-label"><span class="sensor-icon">☀️</span>แสง</span>
+            <span class="sensor-range-label" id="lightStatus" style="font-size:12px;">—</span>
+          </div>
+          <div class="sensor-value" id="lightValue">--<span class="unit">Lux</span></div>
+          <div class="gauge-track"><div class="gauge-fill" id="lightFill" style="width:0%"></div></div>
+          <div class="sensor-range-label"><span id="lightRange">ช่วงมาตรฐาน —</span></div>
+        </div>
+
+        <div class="card devices-card">
+          <div class="section-title" style="margin-bottom:12px;"><span class="section-icon">🔌</span>สถานะอุปกรณ์</div>
+          <div id="deviceStatusList"></div>
+        </div>
+      </div>
+
+      <!-- Automatic control + Timeline -->
+      <div class="grid-2col">
+        <div class="card control-list">
+          <div class="section-title"><span class="section-icon">🎛</span>การควบคุมอัตโนมัติ</div>
+          <div id="controlList"></div>
+        </div>
+
+        <div class="card timeline-card">
+          <div class="section-title"><span class="section-icon">📈</span>สถานะการเพาะ</div>
+          <div class="timeline-flex">
+            <div class="growth-ring-wrap">
+              <svg viewBox="0 0 160 160">
+                <circle class="growth-ring-bg" cx="80" cy="80" r="64"></circle>
+                <circle class="growth-ring-fill" id="growthRingFill" cx="80" cy="80" r="64"></circle>
+              </svg>
+              <div class="growth-ring-center">
+                <span class="gr-stage" id="gr-stage">—</span>
+                <span class="gr-pct" id="gr-pct">0%</span>
+              </div>
+            </div>
+            <div class="timeline-detail">
+              <div class="timeline-stat-row"><span class="t-label">วันที่เริ่มเพาะ</span><span class="t-value" id="tlStart">—</span></div>
+              <div class="timeline-stat-row"><span class="t-label">วันที่ปัจจุบัน</span><span class="t-value" id="tlToday">—</span></div>
+              <div class="timeline-stat-row"><span class="t-label">จำนวนวันที่ผ่านไป</span><span class="t-value" id="tlElapsed">—</span></div>
+              <div class="timeline-stat-row"><span class="t-label">จำนวนวันที่เหลือ</span><span class="t-value" id="tlRemain">—</span></div>
+              <div class="timeline-stat-row"><span class="t-label">ระยะปัจจุบัน</span><span class="t-value" id="tlStageProgress">—</span></div>
+            </div>
+          </div>
+          <div class="stage-track" id="stageTrack"></div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="section-title"><span class="section-icon">📉</span>กราฟข้อมูล Sensor ย้อนหลัง</div>
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--color-text-muted);">🌡 อุณหภูมิ (°C)</div>
+          <canvas id="tempChart"></canvas>
+        </div>
+        <div class="card chart-card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--color-text-muted);">💧 ความชื้น (%RH)</div>
+          <canvas id="humChart"></canvas>
+        </div>
+        <div class="card chart-card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--color-text-muted);">☀️ แสง (Lux)</div>
+          <canvas id="lightChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="card alert-panel">
+        <div class="section-title"><span class="section-icon">🔔</span>การแจ้งเตือน</div>
+        <div id="alertList"></div>
+      </div>
+
+      <div class="dashboard-actions">
+        <button class="btn btn-secondary" id="resetCultivationBtn">🔄 รีเซ็ตรอบการเพาะ</button>
+        <button class="btn btn-secondary" id="newCycleBtn">🍄 เริ่มรอบใหม่ / เปลี่ยนชนิดเห็ด</button>
+        <button class="btn btn-secondary" id="exportDataBtn">⬇ Export ข้อมูล Sensor</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตั้งค่าระบบ — ระบบเพาะเห็ดอัตโนมัติ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="settings">
+
+  <header class="mobile-bar">
+    <span class="brand-title">🍄 ตั้งค่าระบบ</span>
+    <button class="hamburger" id="hamburgerBtn" aria-label="เปิดเมนู">☰</button>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <nav class="mobile-nav-panel">
+      <button class="mobile-nav-close" id="mobileDrawerClose" aria-label="ปิดเมนู">✕</button>
+      <a class="nav-link" data-nav-page="index" href="index.html"><span class="nav-icon">🏠</span>หน้าหลัก</a>
+      <a class="nav-link" data-nav-page="dashboard" href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+      <a class="nav-link" data-nav-page="settings" href="settings.html"><span class="nav-icon">⚙</span>ตั้งค่าระบบ</a>
+    </nav>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🍄</div>
+        <div class="brand-text">
+          <div class="brand-title">ระบบเพาะเห็ด</div>
+          <div class="brand-sub">อัตโนมัติ · Smart Farm</div>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <a class="nav-link" data-nav-page="index" href="index.html"><span class="nav-icon">🏠</span>หน้าหลัก</a>
+        <a class="nav-link" data-nav-page="dashboard" href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+        <a class="nav-link" data-nav-page="settings" href="settings.html"><span class="nav-icon">⚙</span>ตั้งค่าระบบ</a>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="dark-toggle" data-action="toggle-dark"><span class="dark-toggle-label">🌙 โหมดมืด</span> <span>◐</span></button>
+        <div id="sidebarClock">--/--/---- · --:--:--</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="settingsRoot">
+
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Configuration</div>
+          <h1>ตั้งค่าระบบ</h1>
+          <p class="lede">ปรับชนิดเห็ด ค่ามาตรฐาน โหมดการทำงาน และเกณฑ์การแจ้งเตือนของระบบ</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+
+        <!-- 1. ชนิดเห็ด -->
+        <section class="card settings-section">
+          <div class="section-title"><span class="section-icon">🍄</span>ชนิดเห็ด</div>
+          <p class="section-desc">เลือกชนิดเห็ดที่กำลังเพาะ ระบบจะดึงค่ามาตรฐานมาแสดงให้อัตโนมัติ</p>
+          <div class="field" style="max-width:320px;">
+            <label for="mushroomSelect">เลือกชนิดเห็ด</label>
+            <select id="mushroomSelect"></select>
+          </div>
+        </section>
+
+        <!-- 2. ค่ามาตรฐาน -->
+        <section class="card settings-section">
+          <div class="section-title"><span class="section-icon">📋</span>ค่ามาตรฐานการควบคุม</div>
+          <p class="section-desc">ค่าอ้างอิงตามชนิดเห็ดที่เลือกไว้ด้านบน (เปลี่ยนอัตโนมัติเมื่อเปลี่ยนชนิดเห็ด)</p>
+          <div class="standard-readout" id="standardReadout"></div>
+        </section>
+
+        <!-- 3. โหมดระบบ -->
+        <section class="card settings-section">
+          <div class="section-title"><span class="section-icon">🧩</span>ตั้งค่าโหมดระบบ</div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">ระบบอัตโนมัติ</div>
+              <div class="toggle-desc">เปิด/ปิด/ควบคุมอุปกรณ์อัตโนมัติตามค่าเซนเซอร์</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="autoControlSwitch"><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">แจ้งเตือน</div>
+              <div class="toggle-desc">แสดงแจ้งเตือนเมื่อค่าผิดปกติในหน้า Dashboard</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="notificationSwitch"><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">จำลอง Sensor</div>
+              <div class="toggle-desc">ใช้ข้อมูลจำลองแทนเซนเซอร์จริง (สำหรับทดสอบระบบ)</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="simulateSwitch"><span class="slider"></span></label>
+          </div>
+        </section>
+
+        <!-- 4. อุปกรณ์ -->
+        <section class="card settings-section">
+          <div class="section-title"><span class="section-icon">🔌</span>ตั้งค่าอุปกรณ์</div>
+          <p class="section-desc">กำหนดโหมดการทำงานของแต่ละอุปกรณ์ (ปรับโหมดแบบละเอียดได้ที่หน้า Dashboard เช่นกัน)</p>
+          <div id="deviceModeList"></div>
+        </section>
+
+        <!-- 5. แจ้งเตือน / threshold -->
+        <section class="card settings-section">
+          <div class="section-title"><span class="section-icon">🎚</span>ตั้งค่าการแจ้งเตือน (Threshold)</div>
+          <p class="section-desc">ค่าเริ่มต้นอ้างอิงจากชนิดเห็ดที่เลือก สามารถปรับได้ตามต้องการ</p>
+          <div class="threshold-grid">
+            <div class="threshold-group">
+              <h4>🌡 อุณหภูมิ (°C)</h4>
+              <div class="threshold-inputs">
+                <div class="field"><label for="thTempMin">ต่ำสุด</label><input type="number" id="thTempMin"></div>
+                <div class="field"><label for="thTempMax">สูงสุด</label><input type="number" id="thTempMax"></div>
+              </div>
+            </div>
+            <div class="threshold-group">
+              <h4>💧 ความชื้น (%RH)</h4>
+              <div class="threshold-inputs">
+                <div class="field"><label for="thHumMin">ต่ำสุด</label><input type="number" id="thHumMin"></div>
+                <div class="field"><label for="thHumMax">สูงสุด</label><input type="number" id="thHumMax"></div>
+              </div>
+            </div>
+            <div class="threshold-group">
+              <h4>☀️ แสง (Lux)</h4>
+              <div class="threshold-inputs">
+                <div class="field"><label for="thLightMin">ต่ำสุด</label><input type="number" id="thLightMin"></div>
+                <div class="field"><label for="thLightMax">สูงสุด</label><input type="number" id="thLightMax"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. บันทึก -->
+        <section class="card settings-section settings-footer">
+          <span class="save-hint">การตั้งค่าจะถูกบันทึกลงในเบราว์เซอร์นี้ (localStorage)</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-ghost" id="resetSettingsBtn">คืนค่าเริ่มต้น</button>
+            <button class="btn btn-primary" id="saveSettingsBtn">💾 บันทึกการตั้งค่า</button>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

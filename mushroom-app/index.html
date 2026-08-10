@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบเพาะเห็ดอัตโนมัติ — เลือกชนิดเห็ด</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+
+  <!-- Mobile top bar -->
+  <header class="mobile-bar">
+    <span class="brand-title">🍄 ระบบเพาะเห็ดอัตโนมัติ</span>
+    <button class="hamburger" id="hamburgerBtn" aria-label="เปิดเมนู">☰</button>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <nav class="mobile-nav-panel">
+      <button class="mobile-nav-close" id="mobileDrawerClose" aria-label="ปิดเมนู">✕</button>
+      <a class="nav-link" data-nav-page="index" href="index.html"><span class="nav-icon">🏠</span>หน้าหลัก</a>
+      <a class="nav-link" data-nav-page="dashboard" href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+      <a class="nav-link" data-nav-page="settings" href="settings.html"><span class="nav-icon">⚙</span>ตั้งค่าระบบ</a>
+    </nav>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🍄</div>
+        <div class="brand-text">
+          <div class="brand-title">ระบบเพาะเห็ด</div>
+          <div class="brand-sub">อัตโนมัติ · Smart Farm</div>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <a class="nav-link" data-nav-page="index" href="index.html"><span class="nav-icon">🏠</span>หน้าหลัก</a>
+        <a class="nav-link" data-nav-page="dashboard" href="dashboard.html"><span class="nav-icon">📊</span>Dashboard</a>
+        <a class="nav-link" data-nav-page="settings" href="settings.html"><span class="nav-icon">⚙</span>ตั้งค่าระบบ</a>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="dark-toggle" data-action="toggle-dark"><span class="dark-toggle-label">🌙 โหมดมืด</span> <span>◐</span></button>
+        <div id="sidebarClock">--/--/---- · --:--:--</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <section class="hero">
+        <div class="eyebrow">Automatic Mushroom Cultivation System</div>
+        <h1>เพาะเห็ดแม่นยำ ด้วยข้อมูลจริงของแต่ละสายพันธุ์</h1>
+        <p>เลือกชนิดเห็ดที่ต้องการเพาะ ระบบจะตั้งค่าอุณหภูมิ ความชื้น และแสงให้เหมาะสมโดยอัตโนมัติ พร้อมเชื่อมต่อกับเซนเซอร์ ESP32 ได้ในอนาคต</p>
+        <div class="hero-note">🌱 รองรับเห็ด 4 สายพันธุ์ · ควบคุมอัตโนมัติแบบ Real-time</div>
+      </section>
+
+      <div class="section-intro">
+        <h2>เลือกชนิดเห็ดที่ต้องการเพาะ</h2>
+        <p>แตะที่การ์ดเพื่อดูรายละเอียด แล้วกด "เลือกเห็ดชนิดนี้" เพื่อบันทึกค่ามาตรฐานของระบบ</p>
+      </div>
+
+      <div class="mushroom-grid" id="mushroomGrid"></div>
+
+      <div class="card selection-summary" id="selectionSummary">
+        <div class="summary-text">
+          <div class="summary-label">เห็ดที่เลือกไว้</div>
+          <h3 id="summaryMushroomName">—</h3>
+          <p style="margin:0;">พร้อมเริ่มการเพาะได้ทันที ระบบจะติดตามค่าตั้งแต่วันนี้</p>
+        </div>
+        <button class="btn btn-primary" id="startCultivationBtn">🚀 เริ่มการเพาะ</button>
+      </div>
+
+      <section class="info-detail" id="infoDetail">
+        <div class="section-intro">
+          <h2>ข้อมูลการเพาะ</h2>
+          <p>รายละเอียดค่ามาตรฐานของเห็ดที่คุณเลือกไว้</p>
+        </div>
+        <div class="card info-detail-grid" id="infoDetailGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
